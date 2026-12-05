@@ -2,6 +2,7 @@
   "name": "microsservicos-filmes-gateway",
   "version": "1.0.0",
   "scripts": {
+    "start": "node api-gateway.js",
     "gateway": "node api-gateway.js",
     "filmes": "node servico-filmes.js"
   },
