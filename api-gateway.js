@@ -20,14 +20,17 @@ app.use('/auth', createProxyMiddleware({
     target: LOGIN_SERVICE_URL,
     changeOrigin: true,
     pathRewrite: {
-        '^/auth': '/api'
+        '^/': '/api/'
     }
 }));
 
-// 2. Rotas /filmes/** -> Backend de Filmes (injeta o header secreto)
+// 2. Rotas /filmes/** -> Backend de Filmes (injeta o header secreto e mantém /filmes)
 app.use('/filmes', createProxyMiddleware({
     target: FILMES_SERVICE_URL,
     changeOrigin: true,
+    pathRewrite: {
+        '^/': '/filmes/'
+    },
     on: {
         proxyReq: (proxyReq) => {
             proxyReq.setHeader('x-gateway-secret', CHAVE_INTERNA_GATEWAY);
